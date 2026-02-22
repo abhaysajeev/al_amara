@@ -5,6 +5,11 @@ app_description = "ENTERPRISE"
 app_email = "abhaysajeev32@gmail.com"
 app_license = "mit"
 
+# Vue SPA catch-all — serves intranet.html for all /intranet/* routes
+website_route_rules = [
+	{"from_route": "/intranet/<path:path>", "to_route": "intranet"},
+]
+
 # Apps
 # ------------------
 
@@ -25,11 +30,11 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/al_amara/css/al_amara.css"
-# app_include_js = "/assets/al_amara/js/al_amara.js"
+app_include_css = "/assets/al_amara/css/al_amara_theme.css"
+app_include_js = "/assets/al_amara/js/al_amara.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/al_amara/css/al_amara.css"
+web_include_css = "/assets/al_amara/css/al_amara_theme.css"
 # web_include_js = "/assets/al_amara/js/al_amara.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -83,7 +88,16 @@ app_license = "mit"
 # ------------
 
 # before_install = "al_amara.install.before_install"
-# after_install = "al_amara.install.after_install"
+after_install = "al_amara.setup.after_migrate"
+after_migrate = "al_amara.setup.after_migrate"
+
+# Fixtures
+# --------
+fixtures = [
+    {"dt": "Role", "filters": [["name", "in", ["Department Manager", "HR Admin", "IT Admin", "System Admin"]]]},
+    {"dt": "Role Profile", "filters": [["name", "in", ["Employee Profile", "Department Manager Profile", "HR Admin Profile", "IT Admin Profile", "System Admin Profile"]]]},
+    # Module Profile removed from fixtures — managed by setup.py to avoid DocumentLockedError during migrate
+]
 
 # Uninstallation
 # ------------
@@ -117,9 +131,9 @@ app_license = "mit"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
+permission_query_conditions = {
+	"Shared Document": "al_amara.employee_management.doctype.shared_document.shared_document.get_permission_query_conditions",
+}
 #
 # has_permission = {
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
@@ -129,9 +143,9 @@ app_license = "mit"
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	"Asset": "al_amara.al_amara.overrides.asset.Asset"
+}
 
 # Document Events
 # ---------------
@@ -196,7 +210,7 @@ app_license = "mit"
 
 # Request Events
 # ----------------
-# before_request = ["al_amara.utils.before_request"]
+before_request = ["al_amara.patches.apply_patches"]
 # after_request = ["al_amara.utils.after_request"]
 
 # Job Events

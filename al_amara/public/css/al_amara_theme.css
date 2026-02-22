@@ -1,0 +1,1942 @@
+/*
+ * AL AMARA — Indigo Enterprise Theme
+ * A comprehensive design system override for Frappe/ERPNext v15.
+ *
+ * Design Principles:
+ *   - Deep indigo (#110d82) as the primary brand color
+ *   - Professional palette with subtle indigo tints across all neutrals
+ *   - Taller navbar (72px) for prominent logo placement
+ *   - Slightly larger base font for readability
+ *   - Softer, indigo-tinted shadows for depth
+ *   - Gentle card backgrounds with indigo-gray warmth
+ *   - Rounded, modern border radii
+ *   - Consistent focus rings in brand color
+ *
+ * Indigo Palette (derived from #110d82):
+ *   900: #0A0752   800: #110d82   700: #1A14A3   600: #2B23C0
+ *   500: #3F36D9   400: #6860E0   300: #9590E8   200: #BBB8F0
+ *   100: #DDDCF7    50: #EEEDFB
+ */
+
+/* ============================================================
+   1. CUSTOM PALETTE — Indigo Design Tokens
+   ============================================================ */
+:root {
+	--al-navy-900: #0A0752;
+	--al-navy-800: #110d82;
+	--al-navy-700: #1A14A3;
+	--al-navy-600: #2B23C0;
+	--al-navy-500: #3F36D9;
+	--al-navy-400: #6860E0;
+	--al-navy-300: #9590E8;
+	--al-navy-200: #BBB8F0;
+	--al-navy-100: #DDDCF7;
+	--al-navy-50:  #EEEDFB;
+}
+
+/* ============================================================
+   2. LIGHT THEME — Complete Override
+   ============================================================ */
+:root,
+[data-theme="light"] {
+
+	/* --- 2a. Primary / Brand Colors --- */
+	--primary: #110d82;
+	--primary-color: #110d82;
+	--brand-color: #110d82;
+
+	/* --- 2b. Typography --- */
+	--font-stack: "Inter", "InterVariable", -apple-system, BlinkMacSystemFont,
+		"Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+	--text-base: 14px;
+	--text-sm: 13px;
+	--text-xs: 12px;
+	--text-lg: 16px;
+	--text-xl: 18px;
+	--text-2xl: 20px;
+	--weight-regular: 420;
+	--weight-medium: 520;
+	--weight-semibold: 600;
+	--weight-bold: 700;
+
+	/* Heading & text colors — indigo-tinted for warmth and contrast */
+	--heading-color: #0A0752;
+	--text-color: #1A1545;
+	--text-muted: #4A4668;
+	--text-light: #6B6890;
+	--text-neutral: #0A0752;
+
+	/* --- 2c. Layout / Surface Colors --- */
+	--bg-color: #F8F7FC;
+	--fg-color: #FFFFFF;
+	--subtle-accent: #EEEDFB;
+	--subtle-fg: #E2E0F0;
+	--card-bg: #FFFFFF;
+	--modal-bg: #FFFFFF;
+	--toast-bg: #FFFFFF;
+	--popover-bg: #FFFFFF;
+	--navbar-bg: #FFFFFF;
+	--fg-hover-color: #EEEDFB;
+	--sidebar-select-color: #EEEDFB;
+
+	/* --- 2d. Navbar Height — 50% taller (48px → 72px) --- */
+	--navbar-height: 72px;
+
+	/* --- 2e. Page Head --- */
+	--page-head-height: 64px;
+
+	/* --- 2f. Control / Input Colors --- */
+	--control-bg: #EEEDFB;
+	--control-bg-on-gray: #DDDCF7;
+	--disabled-control-bg: #F1F0F9;
+	--disabled-text-color: #9490B0;
+	--awesomebar-focus-bg: #FFFFFF;
+	--awesomplete-hover-bg: #EEEDFB;
+	--input-disabled-bg: #E2E0F0;
+
+	/* --- 2g. Button Colors --- */
+	--btn-primary: #110d82;
+	--btn-default-bg: #EEEDFB;
+	--btn-default-hover-bg: #DDDCF7;
+	--btn-height: 30px;
+
+	/* --- 2h. Border Colors --- */
+	--border-color: #DDDCF7;
+	--dark-border-color: #BBB8F0;
+	--border-primary: #110d82;
+	--table-border-color: #DDDCF7;
+	--btn-group-border-color: #BBB8F0;
+
+	/* --- 2i. Border Radii — slightly rounder for modern feel --- */
+	--border-radius-tiny: 4px;
+	--border-radius-sm: 8px;
+	--border-radius: 10px;
+	--border-radius-md: 12px;
+	--border-radius-lg: 14px;
+	--border-radius-xl: 18px;
+	--border-radius-2xl: 22px;
+
+	/* --- 2j. Shadows — indigo-tinted for cohesion --- */
+	--shadow-xs: 0px 1px 2px rgba(10, 7, 82, 0.06), 0px 0px 0px 1px rgba(10, 7, 82, 0.06);
+	--shadow-sm: 0px 1px 3px rgba(10, 7, 82, 0.08);
+	--shadow-base: 0px 0px 1px rgba(10, 7, 82, 0.3), 0px 1px 3px rgba(10, 7, 82, 0.08);
+	--shadow-md: 0px 0px 1px rgba(10, 7, 82, 0.1), 0px 2px 6px rgba(10, 7, 82, 0.1);
+	--shadow-lg: 0px 0px 1px rgba(10, 7, 82, 0.2), 0px 6px 12px -4px rgba(10, 7, 82, 0.08);
+	--shadow-xl: 0px 0px 1px rgba(10, 7, 82, 0.15), 0px 8px 20px -6px rgba(10, 7, 82, 0.1);
+	--shadow-2xl: 0px 0px 1px rgba(10, 7, 82, 0.15), 0px 12px 32px -4px rgba(10, 7, 82, 0.1);
+	--card-shadow: 0px 1px 4px rgba(10, 7, 82, 0.07);
+	--btn-shadow: 0px 1px 2px rgba(10, 7, 82, 0.06);
+	--modal-shadow: 0px 8px 24px rgba(10, 7, 82, 0.12);
+
+	/* --- 2k. Focus Rings — indigo brand color --- */
+	--focus-default: 0px 0px 0px 2px #BBB8F0;
+	--focus-blue: 0px 0px 0px 2px #9590E8;
+	--checkbox-focus-shadow: 0 0 0 2px #BBB8F0;
+	--highlight-shadow: 1px 1px 10px rgba(17, 13, 130, 0.08), 0px 0px 4px rgba(17, 13, 130, 0.15);
+
+	/* --- 2l. Checkbox --- */
+	--checkbox-color: #110d82;
+	--checkbox-gradient: linear-gradient(180deg, #110d82 -124.51%, #1A14A3 100%);
+
+	/* --- 2m. Switch --- */
+	--switch-bg: #BBB8F0;
+
+	/* --- 2n. Scrollbar --- */
+	--scrollbar-thumb-color: #BBB8F0;
+	--scrollbar-track-color: #EEEDFB;
+
+	/* --- 2o. Code Block --- */
+	--code-block-bg: #0A0752;
+	--code-block-text: #BBB8F0;
+
+	/* --- 2p. Highlight --- */
+	--highlight-color: #EEEDFB;
+	--yellow-highlight-color: #FEF9C3;
+	--placeholder-color: #EEEDFB;
+
+	/* --- 2q. Date Picker --- */
+	--date-active-bg: #110d82;
+	--date-active-text: #FFFFFF;
+	--date-range-bg: #EEEDFB;
+
+	/* --- 2r. Timeline --- */
+	--timeline-badge-color: #110d82;
+	--timeline-badge-bg: #EEEDFB;
+
+	/* --- 2s. Skeleton Loading --- */
+	--skeleton-bg: #DDDCF7;
+
+	/* --- 2t. Progress Bar --- */
+	--progress-bar-bg: #110d82;
+
+	/* --- 2u. Plyr Video --- */
+	--plyr-color-main: #110d82;
+
+	/* --- 2v. Background Accent Colors --- */
+	--bg-light-gray: #EEEDFB;
+	--bg-dark-gray: #6B6890;
+
+	/* --- 2w. Alert Colors --- */
+	--alert-bg-info: #EEEDFB;
+	--alert-text-info: #110d82;
+
+	/* --- 2x. Arrow SVGs --- */
+	--right-arrow-svg: url("data: image/svg+xml;utf8, <svg width='6' height='8' viewBox='0 0 6 8' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1.25 7.5L4.75 4L1.25 0.5' stroke='%23110d82' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+	--left-arrow-svg: url("data: image/svg+xml;utf8, <svg width='6' height='8' viewBox='0 0 6 8' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M7.5 9.5L4 6l3.5-3.5' stroke='%23110d82' stroke-linecap='round' stroke-linejoin='round'></path></svg>");
+}
+
+/* ============================================================
+   3. DARK THEME — Complete Override
+   ============================================================ */
+[data-theme="dark"] {
+
+	/* --- 3a. Primary / Brand --- */
+	--primary: #9590E8;
+	--primary-color: #9590E8;
+	--brand-color: #9590E8;
+
+	/* --- 3b. Typography --- */
+	--heading-color: #E2E0F0;
+	--text-color: #E2E0F0;
+	--text-neutral: #E2E0F0;
+	--text-muted: #9490B0;
+	--text-light: #9590E8;
+
+	/* --- 3c. Layout / Surface — deep indigo instead of pure black --- */
+	--bg-color: #080530;
+	--fg-color: #080530;
+	--subtle-accent: #110d82;
+	--subtle-fg: #0D0A60;
+	--card-bg: #0A0752;
+	--modal-bg: #0A0752;
+	--toast-bg: #0A0752;
+	--popover-bg: #080530;
+	--navbar-bg: #080530;
+	--fg-hover-color: #110d82;
+	--sidebar-select-color: #110d82;
+
+	/* --- 3d. Control / Input --- */
+	--control-bg: #110d82;
+	--control-bg-on-gray: #1A14A3;
+	--disabled-control-bg: #0D0A60;
+	--disabled-text-color: #6B6890;
+	--awesomebar-focus-bg: #110d82;
+	--awesomplete-hover-bg: #1A14A3;
+	--input-disabled-bg: none;
+
+	/* --- 3e. Button Colors --- */
+	--btn-primary: #9590E8;
+	--btn-default-bg: #110d82;
+	--btn-default-hover-bg: #1A14A3;
+
+	/* --- 3f. Border Colors --- */
+	--border-color: #1A14A3;
+	--dark-border-color: #3F36D9;
+	--border-primary: #BBB8F0;
+	--table-border-color: #1A14A3;
+	--btn-group-border-color: #2B23C0;
+
+	/* --- 3g. Shadows --- */
+	--shadow-xs: 0px 1px 2px rgba(0, 0, 0, 0.2), 0px 0px 0px 1px rgba(149, 144, 232, 0.06);
+	--shadow-sm: 0px 1px 3px rgba(0, 0, 0, 0.3);
+	--shadow-base: 0px 0px 1px rgba(149, 144, 232, 0.15), 0px 2px 4px rgba(0, 0, 0, 0.2);
+	--shadow-md: 0px 0px 1px rgba(149, 144, 232, 0.1), 0px 4px 8px rgba(0, 0, 0, 0.25);
+	--shadow-lg: 0px 0px 1px rgba(149, 144, 232, 0.15), 0px 8px 16px -4px rgba(0, 0, 0, 0.2);
+	--shadow-2xl: 0px 0px 1px rgba(149, 144, 232, 0.12), 0px 12px 32px -4px rgba(0, 0, 0, 0.25);
+	--card-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
+	--modal-shadow: 0px 8px 24px rgba(0, 0, 0, 0.4);
+
+	/* --- 3h. Focus Rings --- */
+	--focus-default: 0px 0px 0px 2px #6860E0;
+	--focus-blue: 0px 0px 0px 2px #3F36D9;
+	--checkbox-focus-shadow: 0px 0px 0px 2px #6860E0;
+	--highlight-shadow: 1px 1px 10px rgba(149, 144, 232, 0.1), 0px 0px 4px rgba(149, 144, 232, 0.2);
+
+	/* --- 3i. Checkbox --- */
+	--checkbox-color: #9590E8;
+	--checkbox-gradient: linear-gradient(180deg, #9590E8 -124.51%, #BBB8F0 100%);
+
+	/* --- 3j. Switch --- */
+	--switch-bg: #3F36D9;
+
+	/* --- 3k. Scrollbar --- */
+	--scrollbar-thumb-color: #3F36D9;
+	--scrollbar-track-color: #110d82;
+
+	/* --- 3l. Code Block --- */
+	--code-block-bg: #080530;
+	--code-block-text: #9590E8;
+
+	/* --- 3m. Highlight --- */
+	--highlight-color: #110d82;
+	--yellow-highlight-color: #4A3F1A;
+	--placeholder-color: #110d82;
+
+	/* --- 3n. Date Picker --- */
+	--date-active-bg: #3F36D9;
+	--date-active-text: #FFFFFF;
+	--date-range-bg: #110d82;
+
+	/* --- 3o. Timeline --- */
+	--timeline-badge-color: #6860E0;
+	--timeline-badge-bg: #0A0752;
+
+	/* --- 3p. Skeleton --- */
+	--skeleton-bg: #110d82;
+
+	/* --- 3q. Progress Bar --- */
+	--progress-bar-bg: #9590E8;
+
+	/* --- 3r. Plyr --- */
+	--plyr-color-main: #9590E8;
+
+	/* --- 3s. Background Accents --- */
+	--bg-light-gray: #110d82;
+	--bg-dark-gray: #6860E0;
+
+	/* --- 3t. Alert --- */
+	--alert-bg-info: #0D0A60;
+	--alert-text-info: #9590E8;
+
+	/* --- 3u. Shadow Inset --- */
+	--shadow-inset: #0A0752;
+
+	/* --- 3v. Arrow SVGs --- */
+	--right-arrow-svg: url("data: image/svg+xml;utf8, <svg width='6' height='8' viewBox='0 0 6 8' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1.25 7.5L4.75 4L1.25 0.5' stroke='%239590E8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+	--left-arrow-svg: url("data: image/svg+xml;utf8, <svg width='6' height='8' viewBox='0 0 6 8' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M7.5 9.5L4 6l3.5-3.5' stroke='%239590E8' stroke-linecap='round' stroke-linejoin='round'></path></svg>");
+}
+
+/* ============================================================
+   4. BUTTON STATE OVERRIDES — Light Theme
+   ============================================================ */
+
+/* Primary button — all states */
+.btn.btn-primary {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+	border: none !important;
+	--icon-stroke: #FFFFFF;
+	--icon-fill-bg: var(--al-navy-800);
+}
+.btn.btn-primary:hover {
+	background-color: var(--al-navy-700) !important;
+	color: #FFFFFF !important;
+}
+.btn.btn-primary:active,
+.btn.btn-primary:active:focus {
+	background-color: var(--al-navy-900) !important;
+	color: #FFFFFF !important;
+	box-shadow: 0 0 0 2px var(--al-navy-200) !important;
+}
+.btn.btn-primary:focus,
+.btn.btn-primary:focus-visible {
+	box-shadow: 0 0 0 2px var(--al-navy-200) !important;
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.btn.btn-primary:disabled,
+.btn.btn-primary.disabled {
+	background-color: var(--al-navy-400) !important;
+	color: #FFFFFF !important;
+	opacity: 0.65;
+}
+
+/* Primary-light variant */
+.btn-primary-light {
+	background-color: var(--al-navy-50) !important;
+	color: var(--al-navy-800) !important;
+	border: 1px solid var(--al-navy-800) !important;
+	box-shadow: none !important;
+}
+.btn-primary-light:hover,
+.btn-primary-light:active {
+	background-color: var(--al-navy-100) !important;
+	color: var(--al-navy-800) !important;
+}
+.btn-primary-light:focus {
+	box-shadow: 0 0 0 2px var(--al-navy-200) !important;
+}
+
+/* Secondary / Default buttons */
+.btn.btn-secondary,
+.btn.btn-default {
+	background-color: var(--al-navy-50) !important;
+	color: var(--al-navy-800) !important;
+	border: none !important;
+}
+.btn.btn-secondary:hover,
+.btn.btn-default:hover {
+	background-color: var(--al-navy-100) !important;
+	color: var(--al-navy-800) !important;
+}
+.btn.btn-secondary:active,
+.btn.btn-default:active {
+	background-color: var(--al-navy-100) !important;
+	color: var(--al-navy-800) !important;
+	box-shadow: 0 0 0 2px var(--al-navy-200) !important;
+}
+.btn.btn-secondary:focus-visible,
+.btn.btn-default:focus-visible {
+	box-shadow: 0 0 0 2px var(--al-navy-200) !important;
+}
+
+/* Secondary-dark variant */
+.btn-secondary-dark {
+	background-color: var(--al-navy-600) !important;
+	color: #FFFFFF !important;
+}
+.btn-secondary-dark:hover,
+.btn-secondary-dark:active,
+.btn-secondary-dark:focus {
+	background-color: var(--al-navy-500) !important;
+	color: #FFFFFF !important;
+}
+
+/* Page action buttons */
+.page-actions .btn.btn-primary {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.page-actions .btn.btn-primary:hover {
+	background-color: var(--al-navy-700) !important;
+}
+.page-actions .btn.btn-secondary {
+	background-color: var(--al-navy-50) !important;
+	color: var(--al-navy-800) !important;
+}
+
+/* Button group border */
+.btn-group .btn:nth-child(2) {
+	border-left-color: var(--al-navy-200) !important;
+}
+
+/* Like-active / liked buttons */
+.like-active {
+	color: var(--al-navy-500) !important;
+}
+
+/* ============================================================
+   5. NAVBAR — Structural CSS for 72px Height
+   ============================================================ */
+
+header.navbar,
+.navbar {
+	height: 72px !important;
+	min-height: 72px !important;
+	max-height: 72px !important;
+	padding: 0 !important;
+	border-bottom: 1px solid var(--al-navy-100);
+	transition: box-shadow 0.2s ease;
+}
+
+/* Logo sizing — fit into 72px navbar with 4px padding each side = 64px */
+a.navbar-home,
+.navbar-brand.navbar-home {
+	display: flex !important;
+	align-items: center !important;
+	height: 72px !important;
+	padding: 4px 8px 4px 0 !important;
+}
+header.navbar .container a.navbar-brand.navbar-home img.app-logo,
+header.navbar .container .navbar-home img.app-logo,
+.navbar .navbar-brand.navbar-home img.app-logo,
+a.navbar-home img.app-logo,
+a.navbar-home img,
+.navbar-home img,
+.navbar-home img.app-logo,
+img.app-logo {
+	max-height: 130px !important;
+	height: 125px !important;
+	width: auto !important;
+	max-width: 240px !important;
+	object-fit: contain !important;
+}
+.app-logo {
+	width: auto !important;
+	max-height: 120px !important;
+	height: 118px !important;
+	max-width: 240px !important;
+	object-fit: contain !important;
+}
+
+/* Search bar vertical centering */
+.search-bar {
+	margin: auto var(--margin-md);
+}
+.search-bar .awesomplete input {
+	height: 34px;
+}
+
+/* Nav items vertical centering */
+.navbar .nav-item {
+	margin: auto;
+	margin-left: var(--margin-md);
+}
+.navbar .vertical-bar {
+	height: 28px;
+}
+
+/* Page head sticky offset */
+.page-head {
+	top: 72px !important;
+}
+.form-tabs-sticky-up {
+	top: 71px !important;
+}
+.form-tabs-sticky-down {
+	top: calc(72px + var(--page-head-height) - 1px) !important;
+}
+.layout-main-section {
+	scroll-margin-top: 72px;
+}
+.form-tab-content {
+	scroll-margin-top: calc(72px + 52px);
+}
+
+/* ============================================================
+   6. CARDS, FORMS & SURFACES
+   ============================================================ */
+
+/* Frappe card — enhanced styling */
+.frappe-card,
+.layout-main-section.frappe-card {
+	border: 1px solid var(--al-navy-100) !important;
+	border-radius: var(--border-radius-md) !important;
+	box-shadow: 0 1px 4px rgba(10, 7, 82, 0.06) !important;
+	background-color: var(--card-bg) !important;
+}
+
+/* Card title font styling */
+.frappe-card .head-title,
+.widget-head .widget-title,
+.section-head {
+	font-weight: 600;
+	color: var(--heading-color);
+	letter-spacing: -0.01em;
+}
+
+/* Form page container */
+.std-form-layout > .form-layout > .form-page {
+	border: 1px solid var(--al-navy-100);
+	border-radius: var(--border-radius-md);
+	background-color: var(--card-bg);
+	box-shadow: none;
+}
+
+/* Form section borders */
+.form-section.card-section,
+.form-dashboard-section {
+	border-bottom: 1px solid var(--al-navy-100);
+}
+
+/* Form tabs — indigo active indicator */
+.form-tabs-list {
+	border-bottom: 1px solid var(--al-navy-100);
+	background-color: var(--card-bg);
+}
+.form-tabs-list .form-tabs .nav-item .nav-link.active {
+	border-bottom: 2px solid var(--al-navy-800) !important;
+	color: var(--al-navy-800) !important;
+	font-weight: 600;
+}
+.form-tabs-list .form-tabs .nav-item .nav-link {
+	color: var(--text-muted);
+}
+.form-tabs-list .form-tabs .nav-item .nav-link:hover {
+	color: var(--al-navy-600);
+}
+
+/* Page container background */
+.page-container {
+	background-color: var(--bg-color);
+}
+
+/* Modal styling */
+.modal-content {
+	border: 1px solid var(--al-navy-100);
+	border-radius: var(--border-radius-md);
+	box-shadow: var(--modal-shadow);
+}
+.modal-header {
+	border-bottom: 1px solid var(--al-navy-100);
+}
+.modal-footer {
+	border-top: 1px solid var(--al-navy-100);
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+	border: 1px solid var(--al-navy-100);
+	box-shadow: var(--shadow-lg);
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+	background-color: var(--al-navy-50) !important;
+	color: var(--al-navy-800) !important;
+}
+.dropdown-item:active {
+	background-color: var(--al-navy-100) !important;
+	color: var(--al-navy-800) !important;
+}
+
+/* Sidebar */
+.standard-sidebar .standard-sidebar-item:hover,
+.standard-sidebar .standard-sidebar-item.selected,
+.standard-sidebar .standard-sidebar-item:focus-within {
+	background-color: var(--al-navy-50);
+}
+
+/* Popover */
+.popover {
+	border: 1px solid var(--al-navy-100);
+	box-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+   7. EXPLICIT ELEMENT SELECTORS — Comprehensive Coverage
+   ============================================================ */
+
+/* --- 7a. Checkbox & Radio --- */
+.checkbox .check-icon,
+.frappe-control[data-fieldtype="Check"] .check-icon {
+	background-color: var(--al-navy-800);
+	border-color: var(--al-navy-800);
+}
+input[type="checkbox"]:checked {
+	accent-color: var(--al-navy-800);
+}
+input[type="radio"]:checked {
+	accent-color: var(--al-navy-800);
+}
+.custom-control.custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+	background-color: var(--al-navy-800) !important;
+	border-color: var(--al-navy-800) !important;
+}
+
+/* --- 7b. Indicator Pills --- */
+.indicator-pill.blue,
+.indicator-pill[data-indicator="blue"] {
+	background-color: var(--al-navy-100);
+	color: var(--al-navy-800);
+}
+.indicator-pill.blue::before,
+.indicator-pill[data-indicator="blue"]::before {
+	background-color: var(--al-navy-500);
+}
+
+/* --- 7c. Filter Buttons --- */
+.filter-button.btn-primary-light {
+	background-color: var(--al-navy-50) !important;
+	color: var(--al-navy-800) !important;
+	border: 1px solid var(--al-navy-200) !important;
+}
+
+/* --- 7d. Notifications --- */
+.notifications-list .notification-item:hover {
+	background-color: var(--al-navy-50);
+}
+.notification-pill {
+	background-color: var(--al-navy-800) !important;
+}
+
+/* --- 7e. Timeline --- */
+.timeline-item .timeline-badge {
+	background-color: var(--al-navy-50);
+	color: var(--al-navy-800);
+}
+.timeline-item .timeline-badge .icon {
+	--icon-stroke: var(--al-navy-500);
+}
+
+/* --- 7f. Calendar / Date Picker --- */
+.datepicker .datepicker--cell.-selected-,
+.datepicker .datepicker--cell.-current- {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.datepicker .datepicker--cell.-in-range- {
+	background-color: var(--al-navy-50) !important;
+	color: var(--al-navy-800) !important;
+}
+.datepicker .datepicker--cell.-focus- {
+	background-color: var(--al-navy-100) !important;
+}
+.datepicker .datepicker--cell:hover {
+	background-color: var(--al-navy-50) !important;
+}
+
+/* --- 7g. Driver.js (Guided Tour) --- */
+div#driver-popover-item {
+	border: 1px solid var(--al-navy-200);
+	box-shadow: var(--shadow-lg);
+}
+div#driver-popover-item .driver-popover-footer .driver-next-btn,
+div#driver-popover-item .driver-popover-footer .driver-prev-btn {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+	border: none !important;
+}
+div#driver-popover-item .driver-popover-footer .driver-next-btn:hover,
+div#driver-popover-item .driver-popover-footer .driver-prev-btn:hover {
+	background-color: var(--al-navy-700) !important;
+}
+
+/* --- 7h. POS (Point of Sale) --- */
+body[data-route="pos"] .pos-pay {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+	border: none !important;
+}
+body[data-route="pos"] .pos-pay:hover {
+	background-color: var(--al-navy-700) !important;
+}
+.pos-card {
+	border: 1px solid var(--al-navy-100);
+	border-radius: var(--border-radius-md);
+}
+.point-of-sale-app .pos-card {
+	box-shadow: 0 1px 3px rgba(10, 7, 82, 0.05);
+}
+
+/* --- 7i. Web Forms --- */
+.web-form-container .btn-primary,
+.web-form .btn-primary {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.web-form-container .btn-primary:hover,
+.web-form .btn-primary:hover {
+	background-color: var(--al-navy-700) !important;
+}
+
+/* --- 7j. Address Card --- */
+.address-card {
+	border: 1px solid var(--al-navy-100);
+	border-radius: var(--border-radius-md);
+}
+.address-card:hover {
+	border-color: var(--al-navy-200);
+	box-shadow: 0 2px 6px rgba(10, 7, 82, 0.08);
+}
+
+/* --- 7k. Slide Progress (Setup Wizard) --- */
+.slide-progress .progress-bar {
+	background-color: var(--al-navy-800) !important;
+}
+
+/* --- 7l. Awesomplete --- */
+.awesomplete mark,
+.awesomplete li[aria-selected="true"] mark {
+	background-color: var(--al-navy-100);
+	color: var(--al-navy-800);
+}
+.awesomplete li:hover,
+.awesomplete li[aria-selected="true"] {
+	background-color: var(--al-navy-50);
+}
+
+/* --- 7m. Like-disabled-input --- */
+.like-disabled-input {
+	background-color: var(--al-navy-50) !important;
+	border: 1px solid var(--al-navy-100);
+}
+
+/* --- 7n. Control Input Focus --- */
+.form-control:focus,
+.frappe-control .form-control:focus {
+	border-color: var(--al-navy-400) !important;
+	box-shadow: 0 0 0 2px rgba(17, 13, 130, 0.15) !important;
+}
+
+/* --- 7o. Links / Anchors --- */
+a.btn-primary-light,
+a.text-primary {
+	color: var(--al-navy-800) !important;
+}
+a.btn-primary-light:hover,
+a.text-primary:hover {
+	color: var(--al-navy-600) !important;
+}
+
+/* --- 7p. Inline Graph Bar --- */
+.inline-graph .inline-graph-bar-inner.dark {
+	background-color: var(--al-navy-800) !important;
+}
+
+/* --- 7q. Document Link Badge --- */
+.document-link .document-link-badge .count {
+	background-color: var(--al-navy-50);
+	color: var(--al-navy-800);
+}
+
+/* --- 7r. Freeze Screen --- */
+#freeze {
+	background-color: var(--al-navy-900);
+}
+#freeze .freeze-message-container {
+	background-color: var(--al-navy-50);
+	color: var(--al-navy-800);
+}
+
+/* --- 7s. Kbd --- */
+kbd {
+	background-color: var(--al-navy-50);
+	color: var(--al-navy-600);
+	border: 1px solid var(--al-navy-100);
+}
+
+/* --- 7t. Quill Editor --- */
+.ql-toolbar.ql-snow {
+	border-color: var(--al-navy-100) !important;
+}
+.ql-container.ql-snow {
+	border-color: var(--al-navy-100) !important;
+}
+.ql-editor:focus {
+	border-color: var(--al-navy-400) !important;
+}
+
+/* --- 7u. Comment Box --- */
+.comment-box .comment-input-container .frappe-control .ql-editor {
+	background-color: var(--al-navy-50) !important;
+	border: 1px solid var(--al-navy-100) !important;
+}
+.comment-box .comment-input-container .frappe-control .ql-editor:focus {
+	border-color: var(--al-navy-400) !important;
+}
+
+/* --- 7v. Appreciation --- */
+.appreciation {
+	background-color: var(--al-navy-50) !important;
+	color: var(--al-navy-800) !important;
+}
+
+/* --- 7w. Highlight --- */
+.highlight:not(.frappe-control) {
+	box-shadow: 1px 1px 10px rgba(17, 13, 130, 0.08), 0 0 4px rgba(17, 13, 130, 0.15) !important;
+}
+.frappe-control.highlight::after {
+	box-shadow: 1px 1px 10px rgba(17, 13, 130, 0.08), 0 0 4px rgba(17, 13, 130, 0.15) !important;
+}
+
+/* --- 7x. Tooltip --- */
+.tooltip-content {
+	background-color: var(--al-navy-800);
+	color: #FFFFFF;
+}
+
+/* --- 7y. Select Group Button --- */
+.select-group-btn .dropdown-item .item-label {
+	font-weight: 500;
+}
+
+/* ============================================================
+   8. DARK MODE — Button State Overrides
+   ============================================================ */
+
+[data-theme="dark"] .btn.btn-primary {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+	--icon-stroke: var(--al-navy-900);
+}
+[data-theme="dark"] .btn.btn-primary:hover {
+	background-color: var(--al-navy-200) !important;
+	color: var(--al-navy-900) !important;
+}
+[data-theme="dark"] .btn.btn-primary:active,
+[data-theme="dark"] .btn.btn-primary:active:focus {
+	background-color: var(--al-navy-400) !important;
+	color: var(--al-navy-900) !important;
+	box-shadow: 0 0 0 2px var(--al-navy-600) !important;
+}
+[data-theme="dark"] .btn.btn-primary:focus,
+[data-theme="dark"] .btn.btn-primary:focus-visible {
+	box-shadow: 0 0 0 2px var(--al-navy-600) !important;
+}
+[data-theme="dark"] .btn.btn-primary:disabled,
+[data-theme="dark"] .btn.btn-primary.disabled {
+	background-color: var(--al-navy-500) !important;
+	color: var(--al-navy-100) !important;
+	opacity: 0.5;
+}
+
+[data-theme="dark"] .btn-primary-light {
+	background-color: var(--al-navy-800) !important;
+	color: var(--al-navy-200) !important;
+	border: 1px solid var(--al-navy-600) !important;
+	box-shadow: none !important;
+}
+[data-theme="dark"] .btn-primary-light:hover,
+[data-theme="dark"] .btn-primary-light:active {
+	background-color: var(--al-navy-700) !important;
+	color: var(--al-navy-100) !important;
+}
+
+[data-theme="dark"] .btn.btn-secondary,
+[data-theme="dark"] .btn.btn-default {
+	background-color: var(--al-navy-800) !important;
+	color: var(--al-navy-200) !important;
+}
+[data-theme="dark"] .btn.btn-secondary:hover,
+[data-theme="dark"] .btn.btn-default:hover {
+	background-color: var(--al-navy-700) !important;
+	color: var(--al-navy-100) !important;
+}
+[data-theme="dark"] .btn.btn-secondary:active,
+[data-theme="dark"] .btn.btn-default:active {
+	background-color: var(--al-navy-700) !important;
+	box-shadow: 0 0 0 2px var(--al-navy-600) !important;
+}
+
+[data-theme="dark"] .btn-secondary-dark {
+	background-color: var(--al-navy-500) !important;
+	color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .page-actions .btn.btn-primary {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+[data-theme="dark"] .page-actions .btn.btn-secondary {
+	background-color: var(--al-navy-800) !important;
+	color: var(--al-navy-200) !important;
+}
+
+[data-theme="dark"] .filter-button.btn-primary-light {
+	background-color: var(--al-navy-800) !important;
+	color: var(--al-navy-200) !important;
+	border: 1px solid var(--al-navy-600) !important;
+}
+
+/* Dark cards & surfaces */
+[data-theme="dark"] .frappe-card,
+[data-theme="dark"] .layout-main-section.frappe-card {
+	border: 1px solid var(--al-navy-700) !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+[data-theme="dark"] .std-form-layout > .form-layout > .form-page {
+	border-color: var(--al-navy-700);
+}
+[data-theme="dark"] .form-section.card-section,
+[data-theme="dark"] .form-dashboard-section {
+	border-bottom-color: var(--al-navy-700);
+}
+
+/* Dark form tabs */
+[data-theme="dark"] .form-tabs-list {
+	border-bottom-color: var(--al-navy-700);
+}
+[data-theme="dark"] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+	border-bottom: 2px solid var(--al-navy-300) !important;
+	color: var(--al-navy-200) !important;
+}
+[data-theme="dark"] .form-tabs-list .form-tabs .nav-item .nav-link:hover {
+	color: var(--al-navy-300);
+}
+
+/* Dark modal */
+[data-theme="dark"] .modal-content {
+	border-color: var(--al-navy-700);
+	background-color: var(--al-navy-900);
+}
+[data-theme="dark"] .modal-header {
+	border-bottom-color: var(--al-navy-700);
+}
+[data-theme="dark"] .modal-footer {
+	border-top-color: var(--al-navy-700);
+}
+
+/* Dark dropdown */
+[data-theme="dark"] .dropdown-menu {
+	border-color: var(--al-navy-700);
+	background-color: var(--al-navy-900);
+}
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus {
+	background-color: var(--al-navy-800) !important;
+	color: var(--al-navy-100) !important;
+}
+
+/* Dark sidebar */
+[data-theme="dark"] .standard-sidebar .standard-sidebar-item:hover,
+[data-theme="dark"] .standard-sidebar .standard-sidebar-item.selected {
+	background-color: var(--al-navy-800);
+}
+
+/* Dark checkbox / switch */
+[data-theme="dark"] .checkbox .check-icon,
+[data-theme="dark"] .frappe-control[data-fieldtype="Check"] .check-icon {
+	background-color: var(--al-navy-300);
+	border-color: var(--al-navy-300);
+}
+[data-theme="dark"] .custom-control.custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+	background-color: var(--al-navy-300) !important;
+	border-color: var(--al-navy-300) !important;
+}
+
+/* Dark indicator pills */
+[data-theme="dark"] .indicator-pill.blue,
+[data-theme="dark"] .indicator-pill[data-indicator="blue"] {
+	background-color: var(--al-navy-800);
+	color: var(--al-navy-200);
+}
+
+/* Dark date picker */
+[data-theme="dark"] .datepicker .datepicker--cell.-selected-,
+[data-theme="dark"] .datepicker .datepicker--cell.-current- {
+	background-color: var(--al-navy-500) !important;
+	color: #FFFFFF !important;
+}
+[data-theme="dark"] .datepicker .datepicker--cell.-in-range- {
+	background-color: var(--al-navy-800) !important;
+}
+[data-theme="dark"] .datepicker .datepicker--cell:hover {
+	background-color: var(--al-navy-700) !important;
+}
+
+/* Dark driver.js */
+[data-theme="dark"] div#driver-popover-item {
+	background-color: var(--al-navy-900);
+	border-color: var(--al-navy-700);
+}
+[data-theme="dark"] div#driver-popover-item .driver-popover-footer .driver-next-btn,
+[data-theme="dark"] div#driver-popover-item .driver-popover-footer .driver-prev-btn {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+
+/* Dark POS */
+[data-theme="dark"] body[data-route="pos"] .pos-pay {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+[data-theme="dark"] .pos-card {
+	border-color: var(--al-navy-700);
+}
+
+/* Dark web forms */
+[data-theme="dark"] .web-form-container .btn-primary,
+[data-theme="dark"] .web-form .btn-primary {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+
+/* Dark address card */
+[data-theme="dark"] .address-card {
+	border-color: var(--al-navy-700);
+}
+[data-theme="dark"] .address-card:hover {
+	border-color: var(--al-navy-600);
+}
+
+/* Dark input focus */
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .frappe-control .form-control:focus {
+	border-color: var(--al-navy-400) !important;
+	box-shadow: 0 0 0 2px rgba(149, 144, 232, 0.2) !important;
+}
+
+/* Dark like-disabled-input */
+[data-theme="dark"] .like-disabled-input {
+	background-color: var(--al-navy-800) !important;
+	border-color: var(--al-navy-700);
+}
+
+/* Dark inline graph */
+[data-theme="dark"] .inline-graph .inline-graph-bar-inner.dark {
+	background-color: var(--al-navy-300) !important;
+}
+
+/* Dark freeze */
+[data-theme="dark"] #freeze {
+	background-color: var(--al-navy-900);
+}
+
+/* Dark quill editor */
+[data-theme="dark"] .ql-toolbar.ql-snow {
+	border-color: var(--al-navy-700) !important;
+}
+[data-theme="dark"] .ql-container.ql-snow {
+	border-color: var(--al-navy-700) !important;
+}
+
+/* Dark comment box */
+[data-theme="dark"] .comment-box .comment-input-container .frappe-control .ql-editor {
+	background-color: var(--al-navy-800) !important;
+	border-color: var(--al-navy-700) !important;
+}
+
+/* Dark kbd */
+[data-theme="dark"] kbd {
+	background-color: var(--al-navy-800);
+	color: var(--al-navy-200);
+	border-color: var(--al-navy-700);
+}
+
+/* Dark navbar border */
+[data-theme="dark"] .navbar {
+	border-bottom-color: var(--al-navy-700);
+}
+
+/* Dark notification pill */
+[data-theme="dark"] .notification-pill {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+
+/* Dark popover */
+[data-theme="dark"] .popover {
+	border-color: var(--al-navy-700);
+	background-color: var(--al-navy-900);
+}
+
+/* ============================================================
+   9. TYPOGRAPHY REFINEMENTS
+   ============================================================ */
+
+h1, .h1 {
+	letter-spacing: -0.025em;
+	color: var(--heading-color);
+}
+h2, .h2 {
+	letter-spacing: -0.02em;
+	color: var(--heading-color);
+}
+h3, .h3, h4, .h4 {
+	letter-spacing: -0.01em;
+	color: var(--heading-color);
+}
+
+/* Page title */
+.page-title .title-area .title-text {
+	letter-spacing: -0.015em;
+	font-weight: 700;
+	color: var(--heading-color);
+}
+
+/* Section heads in forms */
+.form-section .section-head,
+.form-dashboard-section .section-head {
+	color: var(--al-navy-800);
+	font-weight: 600;
+}
+[data-theme="dark"] .form-section .section-head,
+[data-theme="dark"] .form-dashboard-section .section-head {
+	color: var(--al-navy-200);
+}
+
+/* Control labels */
+.control-label,
+.grid-heading-row {
+	color: var(--text-muted);
+	font-weight: 500;
+}
+
+/* ============================================================
+   10. LOGIN PAGE — Indigo Branding
+   ============================================================ */
+
+.login-content .page-card {
+	border: 1px solid var(--al-navy-100);
+	border-radius: var(--border-radius-md);
+	box-shadow: 0 4px 16px rgba(10, 7, 82, 0.08);
+}
+
+.login-content .page-card-head img.app-logo,
+.page-card-head img.app-logo {
+	max-height: 72px !important;
+	width: auto !important;
+	object-fit: contain;
+}
+
+.login-content .btn-primary,
+.login-content .btn-primary-dark,
+.page-card .btn-primary {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+	border: none !important;
+}
+.login-content .btn-primary:hover,
+.page-card .btn-primary:hover {
+	background-color: var(--al-navy-700) !important;
+}
+.login-content .btn-primary:focus,
+.page-card .btn-primary:focus {
+	box-shadow: 0 0 0 2px var(--al-navy-200) !important;
+}
+
+.login-content .form-control:focus {
+	border-color: var(--al-navy-400) !important;
+	box-shadow: 0 0 0 2px rgba(17, 13, 130, 0.15) !important;
+}
+
+.login-content a {
+	color: var(--al-navy-600);
+}
+.login-content a:hover {
+	color: var(--al-navy-800);
+}
+
+/* ============================================================
+   11. WEBSITE PAGES
+   ============================================================ */
+
+.web-navbar {
+	border-bottom: 1px solid var(--al-navy-100);
+}
+.web-navbar .nav-link {
+	color: var(--text-color);
+}
+.web-navbar .nav-link:hover {
+	color: var(--al-navy-600);
+}
+
+.website-btn.btn-primary,
+.btn-primary-dark {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.website-btn.btn-primary:hover,
+.btn-primary-dark:hover {
+	background-color: var(--al-navy-700) !important;
+}
+
+.web-footer {
+	border-top: 1px solid var(--al-navy-100);
+}
+
+/* ============================================================
+   12. MISCELLANEOUS — Remaining Edge Cases
+   ============================================================ */
+
+/* List rows */
+.frappe-list .list-row:hover {
+	background-color: var(--al-navy-50);
+}
+.frappe-list .list-row.selected {
+	background-color: var(--al-navy-50);
+}
+[data-theme="dark"] .frappe-list .list-row:hover {
+	background-color: var(--al-navy-800);
+}
+[data-theme="dark"] .frappe-list .list-row.selected {
+	background-color: var(--al-navy-800);
+}
+
+/* Kanban */
+.kanban-column .kanban-card:hover {
+	border-color: var(--al-navy-200);
+}
+[data-theme="dark"] .kanban-column .kanban-card:hover {
+	border-color: var(--al-navy-600);
+}
+
+/* Report */
+.report-wrapper .dt-scrollable .dt-row:hover {
+	background-color: var(--al-navy-50);
+}
+[data-theme="dark"] .report-wrapper .dt-scrollable .dt-row:hover {
+	background-color: var(--al-navy-800);
+}
+
+/* Toast */
+.toast {
+	border: 1px solid var(--al-navy-100);
+	box-shadow: var(--shadow-lg);
+}
+[data-theme="dark"] .toast {
+	border-color: var(--al-navy-700);
+	background-color: var(--al-navy-900);
+}
+
+/* Breadcrumbs */
+.breadcrumb-container a {
+	color: var(--al-navy-500);
+}
+.breadcrumb-container a:hover {
+	color: var(--al-navy-800);
+}
+[data-theme="dark"] .breadcrumb-container a {
+	color: var(--al-navy-300);
+}
+[data-theme="dark"] .breadcrumb-container a:hover {
+	color: var(--al-navy-200);
+}
+
+/* Tag pills */
+.tag-pill {
+	background-color: var(--al-navy-50);
+	color: var(--al-navy-800);
+	border: 1px solid var(--al-navy-100);
+}
+[data-theme="dark"] .tag-pill {
+	background-color: var(--al-navy-800);
+	color: var(--al-navy-200);
+	border-color: var(--al-navy-700);
+}
+
+/* Rating stars */
+.rating .star-icon.star-hover-0,
+.rating .star-icon.star-hover-1 {
+	--icon-fill: var(--al-navy-300);
+}
+
+/* Avatar fallback */
+.avatar .avatar-frame {
+	background-color: var(--al-navy-100);
+	color: var(--al-navy-600);
+}
+[data-theme="dark"] .avatar .avatar-frame {
+	background-color: var(--al-navy-700);
+	color: var(--al-navy-200);
+}
+
+/* Onboarding widget */
+.onboarding-widget .onboarding-step.active {
+	border-left-color: var(--al-navy-800);
+}
+[data-theme="dark"] .onboarding-widget .onboarding-step.active {
+	border-left-color: var(--al-navy-300);
+}
+
+/* Number card widget */
+.number-widget-box:hover {
+	border-color: var(--al-navy-200);
+}
+[data-theme="dark"] .number-widget-box:hover {
+	border-color: var(--al-navy-600);
+}
+
+/* Workspace shortcut */
+.shortcut-widget-box:hover {
+	border-color: var(--al-navy-200);
+	box-shadow: 0 2px 6px rgba(10, 7, 82, 0.06);
+}
+[data-theme="dark"] .shortcut-widget-box:hover {
+	border-color: var(--al-navy-600);
+}
+
+/* Print format */
+@media print {
+	.btn.btn-primary {
+		background-color: var(--al-navy-800) !important;
+		color: #FFFFFF !important;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+}
+
+/* ============================================================
+   13. ERPNEXT v15 — Module-Specific Overrides
+   ============================================================ */
+
+/* --- 13a. Legacy POS --- */
+body[data-route="pos"] .pos-bill-item:hover,
+body[data-route="pos"] .list-customers-table > .pos-list-row:hover {
+	background-color: var(--al-navy-50) !important;
+}
+body[data-route="pos"] .pos-bill-header {
+	background-color: var(--al-navy-50) !important;
+	border-color: var(--al-navy-100) !important;
+}
+body[data-route="pos"] .pos-keyboard-key,
+body[data-route="pos"] .delete-btn {
+	background-color: var(--al-navy-50) !important;
+	border-color: var(--al-navy-100) !important;
+}
+body[data-route="pos"] .pos-keyboard-key:hover,
+body[data-route="pos"] .delete-btn:hover {
+	background-color: var(--al-navy-100) !important;
+}
+body[data-route="pos"] .numeric-keypad {
+	background-color: var(--al-navy-50) !important;
+	border-color: var(--al-navy-100) !important;
+}
+body[data-route="pos"] .numeric_keypad > .row > button {
+	border-color: var(--al-navy-100) !important;
+}
+body[data-route="pos"] .pos-pay {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+body[data-route="pos"] .pos-pay:hover {
+	background-color: var(--al-navy-700) !important;
+}
+
+/* --- 13b. New POS App --- */
+.point-of-sale-app > .customer-cart-container > .cart-container > .abs-cart-container > .cart-totals-section > .checkout-btn {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.point-of-sale-app > .customer-cart-container > .cart-container > .abs-cart-container > .cart-totals-section > .checkout-btn:hover {
+	background-color: var(--al-navy-700) !important;
+}
+.point-of-sale-app > .customer-cart-container > .cart-container > .abs-cart-container > .numpad-section > .checkout-btn {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.point-of-sale-app > .customer-cart-container > .cart-container > .abs-cart-container > .numpad-section > .checkout-btn:hover {
+	background-color: var(--al-navy-700) !important;
+}
+.point-of-sale-app > .payment-container .submit-order-btn {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.point-of-sale-app > .payment-container .submit-order-btn:hover {
+	background-color: var(--al-navy-700) !important;
+}
+.point-of-sale-app > .payment-container .border-primary {
+	border-color: var(--al-navy-800) !important;
+}
+.point-of-sale-app > .past-order-summary > .invoice-summary-wrapper > .abs-container > .summary-btns > .new-btn {
+	background-color: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+.point-of-sale-app > .past-order-summary > .invoice-summary-wrapper > .abs-container > .summary-btns > .new-btn:hover {
+	background-color: var(--al-navy-700) !important;
+}
+.point-of-sale-app .highlighted-numpad-btn {
+	box-shadow: inset 0 0 4px 0 rgba(10, 7, 82, 0.15) !important;
+}
+.point-of-sale-app .seperator {
+	border-bottom-color: var(--al-navy-100) !important;
+}
+.point-of-sale-app > .payment-container > .totals-section > .totals > .seperator-y {
+	border-right-color: var(--al-navy-200) !important;
+}
+.point-of-sale-app > .customer-cart-container > .customer-section > .customer-transactions > .no-transactions-placeholder {
+	background-color: var(--al-navy-50) !important;
+}
+.point-of-sale-app > .past-order-summary > .no-summary-placeholder {
+	background-color: var(--al-navy-50) !important;
+}
+.point-of-sale-app .invoice-wrapper:hover {
+	background-color: var(--al-navy-50) !important;
+}
+
+/* --- 13c. App Icon Shadow --- */
+.app-icon-svg {
+	box-shadow: 0 2px 5px rgba(10, 7, 82, 0.12) !important;
+}
+
+/* --- 13d. Exercise Card --- */
+.exercise-card {
+	box-shadow: 0 1px 3px rgba(10, 7, 82, 0.15) !important;
+	border: 1px solid var(--al-navy-100);
+	border-radius: var(--border-radius-md) !important;
+}
+
+/* --- 13e. Price Info Overlay --- */
+.price-info {
+	background-color: rgba(10, 7, 82, 0.7) !important;
+	color: #FFFFFF !important;
+	border-radius: var(--border-radius-sm) !important;
+}
+
+/* --- 13f. Address Card Active --- */
+.address-card.active {
+	border-color: var(--al-navy-800) !important;
+}
+.address-card .check {
+	background: var(--al-navy-800) !important;
+	color: #FFFFFF !important;
+}
+
+/* --- 13g. Website List --- */
+.website-list {
+	border-color: var(--al-navy-100);
+}
+.transaction-list-item {
+	border-bottom-color: var(--al-navy-100);
+}
+
+/* --- 13h. Order Page --- */
+#page-order .container.my-4 {
+	box-shadow: var(--card-shadow);
+}
+.order-items {
+	border-bottom-color: var(--al-navy-100) !important;
+}
+.order-items .btn:focus,
+.order-items .btn:hover {
+	background-color: var(--al-navy-50) !important;
+}
+.border-btm {
+	border-bottom-color: var(--al-navy-100) !important;
+}
+
+/* --- 13i. Plant Floor / Workstation --- */
+.plant-floor,
+.workstation-wrapper,
+.workstation-card p {
+	border-color: var(--al-navy-100) !important;
+	background-color: var(--card-bg) !important;
+}
+
+/* --- 13j. Dashboard List Item --- */
+.dashboard-list-item {
+	border-bottom-color: var(--al-navy-100) !important;
+}
+
+/* ============================================================
+   14. ERPNEXT v15 — Dark Mode Overrides
+   ============================================================ */
+
+/* --- 14a. Legacy POS Dark --- */
+[data-theme="dark"] body[data-route="pos"] .pos-bill-item:hover,
+[data-theme="dark"] body[data-route="pos"] .list-customers-table > .pos-list-row:hover {
+	background-color: var(--al-navy-800) !important;
+}
+[data-theme="dark"] body[data-route="pos"] .pos-bill-header {
+	background-color: var(--al-navy-800) !important;
+	border-color: var(--al-navy-700) !important;
+}
+[data-theme="dark"] body[data-route="pos"] .pos-keyboard-key,
+[data-theme="dark"] body[data-route="pos"] .delete-btn {
+	background-color: var(--al-navy-800) !important;
+	border-color: var(--al-navy-700) !important;
+}
+[data-theme="dark"] body[data-route="pos"] .numeric-keypad {
+	background-color: var(--al-navy-800) !important;
+	border-color: var(--al-navy-700) !important;
+}
+[data-theme="dark"] body[data-route="pos"] .pos-pay {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+
+/* --- 14b. New POS Dark --- */
+[data-theme="dark"] .point-of-sale-app > .customer-cart-container > .cart-container > .abs-cart-container > .cart-totals-section > .checkout-btn,
+[data-theme="dark"] .point-of-sale-app > .customer-cart-container > .cart-container > .abs-cart-container > .numpad-section > .checkout-btn {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+[data-theme="dark"] .point-of-sale-app > .payment-container .submit-order-btn {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+[data-theme="dark"] .point-of-sale-app > .payment-container .border-primary {
+	border-color: var(--al-navy-300) !important;
+}
+[data-theme="dark"] .point-of-sale-app > .past-order-summary > .invoice-summary-wrapper > .abs-container > .summary-btns > .new-btn {
+	background-color: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+[data-theme="dark"] .point-of-sale-app .seperator {
+	border-bottom-color: var(--al-navy-700) !important;
+}
+[data-theme="dark"] .point-of-sale-app > .payment-container > .totals-section > .totals > .seperator-y {
+	border-right-color: var(--al-navy-600) !important;
+}
+[data-theme="dark"] .point-of-sale-app > .customer-cart-container > .customer-section > .customer-transactions > .no-transactions-placeholder,
+[data-theme="dark"] .point-of-sale-app > .past-order-summary > .no-summary-placeholder {
+	background-color: var(--al-navy-800) !important;
+}
+[data-theme="dark"] .point-of-sale-app .invoice-wrapper:hover {
+	background-color: var(--al-navy-800) !important;
+}
+
+/* --- 14c. Address Card Dark --- */
+[data-theme="dark"] .address-card.active {
+	border-color: var(--al-navy-300) !important;
+}
+[data-theme="dark"] .address-card .check {
+	background: var(--al-navy-300) !important;
+	color: var(--al-navy-900) !important;
+}
+
+/* --- 14d. Website / Order Dark --- */
+[data-theme="dark"] .website-list {
+	border-color: var(--al-navy-700);
+}
+[data-theme="dark"] .transaction-list-item {
+	border-bottom-color: var(--al-navy-700);
+}
+[data-theme="dark"] .order-items {
+	border-bottom-color: var(--al-navy-700) !important;
+}
+[data-theme="dark"] .order-items .btn:focus,
+[data-theme="dark"] .order-items .btn:hover {
+	background-color: var(--al-navy-800) !important;
+}
+[data-theme="dark"] .border-btm {
+	border-bottom-color: var(--al-navy-700) !important;
+}
+
+/* --- 14e. Plant Floor Dark --- */
+[data-theme="dark"] .plant-floor,
+[data-theme="dark"] .workstation-wrapper,
+[data-theme="dark"] .workstation-card p {
+	border-color: var(--al-navy-700) !important;
+}
+
+/* --- 14f. Dashboard List Item Dark --- */
+[data-theme="dark"] .dashboard-list-item {
+	border-bottom-color: var(--al-navy-700) !important;
+}
+
+/* --- 14g. Exercise Card Dark --- */
+[data-theme="dark"] .exercise-card {
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+	border-color: var(--al-navy-700);
+}
+
+/* --- 14h. Price Info Dark --- */
+[data-theme="dark"] .price-info {
+	background-color: rgba(8, 5, 48, 0.85) !important;
+}
+
+/* ============================================================
+   15. AMARA INTRANET — Dashboard & Workspace Enhancements
+   ============================================================
+   Clean, professional dashboard:
+     • KPI number cards with animated counts
+     • Interactive charts (frappe-charts)
+     • Link-card grid transformation
+     • Enhanced shortcut cards with count badges
+     • No clock/time — typography only
+     • Follows ERPNext design language (CSS variables)
+   ============================================================ */
+
+/* ── 15a. Dashboard Container ──────────────────────────────── */
+.aa-dashboard {
+	margin-bottom: 24px;
+}
+
+/* ── 15b. Dashboard Header — subtle, compact ───────────────── */
+.aa-dash-hdr {
+	padding: 12px 0 14px;
+	border-bottom: 2px solid var(--al-navy-100);
+	margin-bottom: 20px;
+}
+
+.aa-dash-title {
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--heading-color);
+	margin: 0 0 2px;
+	letter-spacing: -0.015em;
+	line-height: 1.3;
+}
+
+.aa-dash-sub {
+	font-size: 12px;
+	color: var(--text-muted);
+	margin: 0;
+	font-weight: 400;
+}
+
+/* ── 15c. KPI Number Cards ─────────────────────────────────── */
+.aa-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.aa-kpi {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md);
+	padding: 22px 16px 18px;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+	position: relative;
+	overflow: hidden;
+}
+
+/* Top accent bar — subtle, expands on hover */
+.aa-kpi::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 30px;
+	height: 3px;
+	background: var(--primary);
+	border-radius: 0 0 3px 3px;
+	opacity: 0.45;
+	transition: width 0.25s ease, opacity 0.25s ease;
+}
+
+.aa-kpi:hover {
+	border-color: var(--al-navy-200);
+	box-shadow: var(--shadow-md);
+	transform: translateY(-3px);
+}
+
+.aa-kpi:hover::after {
+	width: 100%;
+	opacity: 1;
+	border-radius: 0;
+}
+
+.aa-kpi-num {
+	display: block;
+	font-size: 32px;
+	font-weight: 700;
+	color: var(--heading-color);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	margin-bottom: 8px;
+}
+
+.aa-kpi-lbl {
+	display: block;
+	font-size: 11px;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-weight: 600;
+}
+
+/* ── 15d. Chart Cards ──────────────────────────────────────── */
+.aa-chart-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 14px;
+	margin-bottom: 28px;
+}
+
+.aa-chart-box {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-md);
+	padding: 20px;
+	overflow: hidden;
+}
+
+.aa-chart-hd {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--text-muted);
+	margin-bottom: 14px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.aa-chart {
+	min-height: 240px;
+}
+
+/* ── 15e. Link Cards → Modern Grid ─────────────────────────── */
+
+/* Section header */
+.widget.links-widget-box .widget-head {
+	padding-bottom: 10px !important;
+	margin-bottom: 14px !important;
+	border-bottom: 2px solid var(--primary) !important;
+}
+
+.widget.links-widget-box .widget-head .widget-title {
+	font-size: 12px !important;
+	font-weight: 700 !important;
+	color: var(--heading-color) !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+}
+
+/* Grid layout for link items */
+.widget.links-widget-box .widget-body {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important;
+	gap: 10px !important;
+	padding: 0 !important;
+}
+
+/* Each link item as a card */
+.widget.links-widget-box .link-item.standard {
+	border: 1px solid var(--border-color) !important;
+	border-radius: var(--border-radius) !important;
+	padding: 16px 18px !important;
+	margin: 0 !important;
+	background: var(--card-bg) !important;
+	transition: all 0.2s ease !important;
+	position: relative !important;
+	overflow: hidden !important;
+}
+
+/* Left accent on hover */
+.widget.links-widget-box .link-item.standard::before {
+	content: "" !important;
+	position: absolute !important;
+	left: 0 !important;
+	top: 0 !important;
+	bottom: 0 !important;
+	width: 3px !important;
+	background: var(--primary) !important;
+	opacity: 0 !important;
+	transition: opacity 0.2s !important;
+}
+
+.widget.links-widget-box .link-item.standard:hover {
+	border-color: var(--al-navy-200) !important;
+	box-shadow: var(--shadow-sm) !important;
+	transform: translateY(-2px) !important;
+}
+
+.widget.links-widget-box .link-item.standard:hover::before {
+	opacity: 1 !important;
+}
+
+/* Link text */
+.widget.links-widget-box .link-item .link-content .indicator-pill {
+	padding: 0 !important;
+	background: transparent !important;
+}
+
+.widget.links-widget-box .link-item .link-text {
+	font-weight: 500 !important;
+	font-size: 13px !important;
+	color: var(--heading-color) !important;
+}
+
+/* Arrow icon — hidden by default, shown on hover */
+.widget.links-widget-box .link-item .link-arrow {
+	opacity: 0 !important;
+	transition: opacity 0.2s !important;
+}
+
+.widget.links-widget-box .link-item:hover .link-arrow {
+	opacity: 0.4 !important;
+}
+
+/* ── 15f. Enhanced Shortcut Cards ──────────────────────────── */
+.shortcut-widget-box {
+	transition: all 0.2s ease !important;
+	border-radius: var(--border-radius-md) !important;
+	border: 1px solid var(--border-color) !important;
+	border-left: 3px solid var(--primary) !important;
+	padding: 14px 16px !important;
+	background: var(--card-bg) !important;
+	cursor: pointer !important;
+	min-height: 72px !important;
+}
+
+.shortcut-widget-box:hover {
+	border-color: var(--al-navy-200) !important;
+	border-left-color: var(--primary) !important;
+	box-shadow: var(--shadow-md) !important;
+	transform: translateY(-3px) !important;
+}
+
+.shortcut-widget-box .widget-head {
+	margin-bottom: 4px !important;
+}
+
+.shortcut-widget-box .widget-title {
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	color: var(--heading-color) !important;
+}
+
+/* Count badge injected by JS */
+.aa-shortcut-count {
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--primary);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	margin-top: 4px;
+}
+
+/* Chart empty state */
+.aa-chart-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 200px;
+	color: var(--text-muted);
+	font-size: 13px;
+}
+
+/* ── 15g. Workspace Section Headers ────────────────────────── */
+.widget.header-widget-box .widget-head .widget-title .h4 b,
+.widget.header-widget-box .widget-head h4 {
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	color: var(--heading-color) !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+}
+
+/* ── 15h. Dark Mode ────────────────────────────────────────── */
+[data-theme="dark"] .aa-dash-hdr {
+	border-bottom-color: var(--al-navy-700);
+}
+
+[data-theme="dark"] .aa-kpi {
+	background: var(--card-bg);
+	border-color: var(--al-navy-700);
+}
+
+[data-theme="dark"] .aa-kpi:hover {
+	border-color: var(--al-navy-500);
+}
+
+[data-theme="dark"] .aa-kpi::after {
+	background: var(--al-navy-300);
+}
+
+[data-theme="dark"] .aa-chart-box {
+	background: var(--card-bg);
+	border-color: var(--al-navy-700);
+}
+
+[data-theme="dark"] .widget.links-widget-box .link-item.standard {
+	background: var(--card-bg) !important;
+	border-color: var(--al-navy-700) !important;
+}
+
+[data-theme="dark"] .widget.links-widget-box .link-item.standard:hover {
+	border-color: var(--al-navy-500) !important;
+}
+
+[data-theme="dark"] .widget.links-widget-box .link-item.standard::before {
+	background: var(--al-navy-300) !important;
+}
+
+[data-theme="dark"] .widget.links-widget-box .widget-head {
+	border-bottom-color: var(--al-navy-500) !important;
+}
+
+[data-theme="dark"] .shortcut-widget-box {
+	border-color: var(--al-navy-700) !important;
+	border-left-color: var(--al-navy-300) !important;
+	background: var(--card-bg) !important;
+}
+
+[data-theme="dark"] .shortcut-widget-box:hover {
+	border-color: var(--al-navy-500) !important;
+	border-left-color: var(--al-navy-300) !important;
+}
+
+[data-theme="dark"] .aa-shortcut-count {
+	color: var(--al-navy-300);
+}
+
+/* ── 15i. Responsive ───────────────────────────────────────── */
+@media (max-width: 768px) {
+	.aa-dash-hdr {
+		flex-direction: column;
+		gap: 10px;
+		align-items: flex-start;
+	}
+	.aa-dash-hdr-right { text-align: left; }
+	.aa-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+	.aa-chart-grid { grid-template-columns: 1fr; }
+	.widget.links-widget-box .widget-body {
+		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+	}
+}
+
+
+/* ============================================================
+   16. CUSTOM LOGIN PAGE
+   ============================================================
+   Login is now a fully standalone HTML page at
+   al_amara/www/login.html with all CSS inline.
+   No external overrides needed.
+   ============================================================ */

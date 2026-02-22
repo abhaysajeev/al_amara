@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Al Amara IntraNet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- csrf_token -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      background: #f8f9fa;
+    }
+
+    .login-container {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* ── Left Panel ── */
+    .login-panel {
+      width: 480px;
+      min-width: 420px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 56px 32px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 4px 0 24px rgba(0,0,0,.06);
+    }
+
+    /* ── Company Logo ── */
+    .logo-wrapper {
+      margin-bottom: -40px;
+    }
+    .logo-wrapper img {
+      max-height: 200px;
+      width: auto;
+      display: block;
+    }
+
+    .login-panel h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .login-panel .subtitle {
+      font-size: 14px;
+      color: #6c757d;
+      margin-bottom: 24px;
+    }
+
+    /* ── Form ── */
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 1.5px solid #dee2e6;
+      border-radius: 10px;
+      background: #f8f9fa;
+      color: #212529;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #110d82;
+      box-shadow: 0 0 0 3px rgba(17,13,130,.12);
+      background: #fff;
+    }
+
+    .form-group input::placeholder { color: #adb5bd; }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input { padding-right: 60px; }
+
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: #6c757d;
+      font-family: inherit;
+    }
+    .password-toggle:hover { color: #110d82; }
+
+    .forgot-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #110d82;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .forgot-link:hover { color: #1a14a8; text-decoration: underline; }
+
+    .btn-signin {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, #110d82 0%, #1a14a8 100%);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 14px rgba(17,13,130,.3);
+    }
+    .btn-signin:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(17,13,130,.35);
+    }
+    .btn-signin:active { transform: translateY(0); }
+    .btn-signin:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      font-size: 13px;
+      color: #adb5bd;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #dee2e6;
+    }
+
+    .btn-email-link {
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #110d82;
+      background: #fff;
+      border: 1.5px solid #dee2e6;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-email-link:hover {
+      background: #f1f3f5;
+      border-color: #110d82;
+    }
+
+    .footer-text {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #adb5bd;
+      text-align: center;
+    }
+
+    /* ── Error / success messages ── */
+    .login-error {
+      display: none;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      background: #fff5f5;
+      border: 1px solid #ffc9c9;
+      border-radius: 8px;
+      color: #c92a2a;
+      font-size: 13px;
+    }
+    .login-error.visible { display: block; }
+
+    .login-success {
+      display: none;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      background: #f0fff4;
+      border: 1px solid #b2f2bb;
+      border-radius: 8px;
+      color: #2b8a3e;
+      font-size: 13px;
+    }
+    .login-success.visible { display: block; }
+
+    /* ── Right Panel (Background Image) ── */
+    .image-panel {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+
+    .image-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+
+    .image-panel img.loaded {
+      opacity: 1;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .image-panel { display: none; }
+      .login-panel {
+        width: 100%;
+        min-width: unset;
+        max-width: 520px;
+        margin: 0 auto;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-panel { padding: 32px 24px; }
+      .login-panel h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+
+    <!-- Left: Login Form -->
+    <div class="login-panel">
+      <div class="logo-wrapper">
+        <img src="/assets/al_amara/images/al_amara_logo.png" alt="Al Amara International">
+      </div>
+
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to your account</p>
+
+      <div class="login-error" id="loginError"></div>
+      <div class="login-success" id="loginSuccess"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="text" id="email" name="usr" placeholder="name@company.com" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" name="pwd" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" onclick="togglePassword()">Show</button>
+          </div>
+        </div>
+
+        <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Forgot Password?</a>
+
+        <button type="submit" class="btn-signin" id="btnSignin">Sign In</button>
+      </form>
+
+      <div class="divider">Or continue with</div>
+
+      <button class="btn-email-link" onclick="handleEmailLink()">Login with Email Link</button>
+
+      <p class="footer-text">&copy; 2025 Al Amara International &middot; IntraNet Portal</p>
+    </div>
+
+    <!-- Right: Background Image (lazy loaded) -->
+    <div class="image-panel">
+      <img id="bgImage" src="" alt="Al Amara International">
+    </div>
+
+  </div>
+
+  <script>
+    // ── Lazy-load background image ──
+    (function() {
+      var img = document.getElementById('bgImage');
+      var loader = new Image();
+      loader.onload = function() {
+        img.src = loader.src;
+        requestAnimationFrame(function() {
+          img.classList.add('loaded');
+        });
+      };
+      loader.src = '/assets/al_amara/images/login_background.png';
+    })();
+
+    // ── Helpers ──
+    function showError(msg) {
+      hideSuccess();
+      var el = document.getElementById('loginError');
+      el.textContent = msg;
+      el.classList.add('visible');
+    }
+
+    function hideError() {
+      document.getElementById('loginError').classList.remove('visible');
+    }
+
+    function showSuccess(msg) {
+      hideError();
+      var el = document.getElementById('loginSuccess');
+      el.textContent = msg;
+      el.classList.add('visible');
+    }
+
+    function hideSuccess() {
+      document.getElementById('loginSuccess').classList.remove('visible');
+    }
+
+    function getCSRFToken() {
+      // Try frappe-injected token first, fall back to cookie
+      if (typeof frappe !== 'undefined' && frappe.csrf_token) {
+        return frappe.csrf_token;
+      }
+      var match = document.cookie.match(/csrf_token=([^;]+)/);
+      return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    // ── Login ──
+    function handleLogin(e) {
+      e.preventDefault();
+      hideError();
+      hideSuccess();
+
+      var btn = document.getElementById('btnSignin');
+      var usr = document.getElementById('email').value.trim();
+      var pwd = document.getElementById('password').value;
+
+      if (!usr || !pwd) {
+        showError('Please enter both email and password.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+
+      fetch('/api/method/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'X-Frappe-CSRF-Token': getCSRFToken()
+        },
+        body: JSON.stringify({ usr: usr, pwd: pwd })
+      })
+      .then(function(res) {
+        if (res.ok) return res.json();
+        return res.json().then(function(data) { throw data; });
+      })
+      .then(function(data) {
+        // Successful login — redirect
+        var params = new URLSearchParams(window.location.search);
+        var redirect = params.get('redirect-to');
+        window.location.href = redirect || '/app';
+      })
+      .catch(function(err) {
+        var message = 'Invalid credentials. Please try again.';
+        if (err && err._server_messages) {
+          try {
+            var msgs = JSON.parse(err._server_messages);
+            message = JSON.parse(msgs[0]).message || message;
+          } catch(e) {}
+        } else if (err && err.message) {
+          message = err.message;
+        }
+        showError(message);
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      });
+    }
+
+    // ── Forgot Password ──
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      if (!email) {
+        showError('Please enter your email address first, then click Forgot Password.');
+        return;
+      }
+      hideError();
+
+      fetch('/api/method/frappe.core.doctype.user.user.reset_password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': getCSRFToken()
+        },
+        body: JSON.stringify({ user: email })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        showSuccess('Password reset link sent to ' + email + '. Check your inbox.');
+      })
+      .catch(function(err) {
+        showError('Could not send reset link. Please check your email and try again.');
+      });
+    }
+
+    // ── Email Link Login ──
+    function handleEmailLink() {
+      var email = document.getElementById('email').value.trim();
+      if (!email) {
+        showError('Please enter your email address first.');
+        return;
+      }
+      hideError();
+
+      fetch('/api/method/frappe.www.login.send_login_link', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': getCSRFToken()
+        },
+        body: JSON.stringify({ email: email })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function() {
+        showSuccess('Login link sent to ' + email + '. Check your inbox.');
+      })
+      .catch(function() {
+        showError('Could not send login link. Please try again.');
+      });
+    }
+
+    // ── Password Toggle ──
+    function togglePassword() {
+      var input = document.getElementById('password');
+      var btn = input.nextElementSibling;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+  </script>
+</body>
+</html>
